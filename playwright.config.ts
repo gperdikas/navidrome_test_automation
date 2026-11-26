@@ -47,6 +47,23 @@ export default defineConfig({
     {
       name: 'api',
       testDir: './tests/api',
-    }
+    },
+    {
+      name: 'mobile-logged-out',
+      testDir: './tests/ui/logged-out',
+      use: {
+        ...devices['Pixel 7'],
+        storageState: {cookies: [], origins: []},
+      },
+    },
+    // TODO: enable after adaptin menu tests for mobile (menu hamburger button)
+    // {
+    //   name: 'mobile-user-logged-in',
+    //   testDir: './tests/ui/user-logged-in',
+    //   use: {
+    //     ...devices['Pixel 7'],
+    //     storageState: 'auth.json',
+    //   },
+    // },
   ],
 });
