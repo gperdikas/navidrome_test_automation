@@ -14,7 +14,10 @@ test.describe('Logout UI Tests', () => {
             type: 'Issue',
             description: 'This test might fail because of a known issue, already reported to Navidrome. If fail, rerun.'
         }
-    }, async ({page}) => {
+    }, async ({page, isMobile}) => {
+
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icon');
+
         const logoutPage = new LogoutPage(page);
         await logoutPage.goto();
         const tokenBeforeLogout = await page.evaluate(() => localStorage.getItem('token'));

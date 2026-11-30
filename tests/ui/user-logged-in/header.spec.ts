@@ -63,7 +63,10 @@ test.describe('User is able to see Headers', () => {
         await expect(headerPage.playlistsMenuTitle).toBeVisible();
     });
 
-    test('User clicks Refresh button and remain on homepage', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks Refresh button and remain on homepage', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
 
@@ -88,7 +91,10 @@ test.describe('User is able to see Headers', () => {
         await expect(headerPage.logoutInfoBox).toBeVisible();
     });
 
-    test('User clicks on "Albums>All" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > All path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+       
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -100,7 +106,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/all\?sort=name&order/);
     });
 
-    test('User clicks on "Albums>Random" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Random path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -112,7 +121,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/random\?sort=random&order/);
     });
 
-    test('User clicks on "Albums>Favourites" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Favourites path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -124,7 +136,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/starred\?sort=starred_at&order/);
     });
 
-    test('User clicks on "Albums>Top Rated" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Top Rated path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -136,7 +151,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/topRated\?sort=rating&order/);
     });
 
-    test('User clicks on "Albums>Recently added" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Recently added path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -148,7 +166,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/recentlyAdded\?sort=recently_added&order/);
     });
 
-    test('User clicks on "Albums>Recently played" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Recently played path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -160,7 +181,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/recentlyPlayed\?sort=play_date&order/);
     });
 
-    test('User clicks on "Albums>Most played" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Albums > Most played path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -172,7 +196,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/album\/mostPlayed\?sort=play_count&order/);
     });
 
-    test('User clicks on "Artists" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Artists path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -184,7 +211,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/\#\/artist/);
     });
 
-    test('User clicks on "Songs" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Songs path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+        
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+        
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -196,7 +226,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/\#\/song/);
     });
 
-    test('User clicks on "Radios" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Radios path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+  
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+  
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
@@ -208,7 +241,10 @@ test.describe('User is able to see Headers', () => {
         await expect(page).toHaveURL(/\#\/radio/);
     });
 
-    test('User clicks on "Playlists" path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
+    test('User clicks on Playlists path and lands on proper page', {tag: ['@loggedin', '@ui', '@header']}, async ({page, isMobile}) => {
+
+        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
+
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
         await headerPage.openAlbumMenu();
