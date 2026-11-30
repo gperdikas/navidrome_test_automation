@@ -56,14 +56,13 @@ export default defineConfig({
         storageState: {cookies: [], origins: []},
       },
     },
-    // TODO: enable after adaptin menu tests for mobile (menu hamburger button)
-    // {
-    //   name: 'mobile-user-logged-in',
-    //   testDir: './tests/ui/user-logged-in',
-    //   use: {
-    //     ...devices['Pixel 7'],
-    //     storageState: 'auth.json',
-    //   },
-    // },
+    {
+      name: 'mobile-user-logged-in',
+      testDir: './tests/ui/user-logged-in',
+      use: {
+        ...devices['Pixel 7'],
+        storageState: 'auth.json',
+      },
+    },
   ],
 });
