@@ -12,7 +12,7 @@ test.describe('Logout UI Tests', () => {
         tag: ['@loggedin', '@logout'],
         annotation: {
             type: 'Issue',
-            description: 'This test might fail because of a known issue, already reported to Navidrome. If fail, rerun.'
+            description: 'This test fails in a very low frequency (~3% of total runs) because of a known issue, already reported to maintainers (https://github.com/navidrome/navidrome/issues/6599). If it fails, rerun.'
         }
     }, async ({page, isMobile}) => {
 
