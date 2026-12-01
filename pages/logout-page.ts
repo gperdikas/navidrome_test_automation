@@ -10,7 +10,7 @@ export class LogoutPage {
     constructor(page: Page) {
         this.page = page;
         this.settingsIcon = page.locator('button[title="Settings"]');
-        this.logoutButton = page.locator('li.logout'); 
+        this.logoutButton = page.getByRole('menuitem', { name: 'Logout', exact: true });
     }
 
     // Define actions

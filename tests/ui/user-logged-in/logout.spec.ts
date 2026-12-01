@@ -16,8 +16,6 @@ test.describe('Logout UI Tests', () => {
         }
     }, async ({page, isMobile}) => {
 
-        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icon');
-
         const logoutPage = new LogoutPage(page);
         await logoutPage.goto();
         const tokenBeforeLogout = await page.evaluate(() => localStorage.getItem('token'));
