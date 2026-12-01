@@ -2,55 +2,50 @@ import { test, expect } from '@playwright/test';
 import { HeaderPage } from '../../../pages/header-page';
 
 test.describe('User is able to see Headers', () => {
-    test('User is able to see header', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
+    let headerPage: HeaderPage;
+
+    test.beforeEach(async ({ page }) => {
+        headerPage = new HeaderPage(page);
         await headerPage.goto();
+    });
+
+    test('User is able to see header', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
         
         await expect(headerPage.header).toBeVisible();
     });
 
     test('User is able to see the menu button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
 
         await expect(headerPage.menuButton).toBeVisible();
     });
 
     test('User is able to see the tile of the open tab', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
-
+       
         await expect(headerPage.title).toBeVisible();
     });
 
     test('User is able to see the refresh button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
-
+        
         await expect(headerPage.refreshButton).toBeVisible();
     });
 
     test('User is not able to see the Now Playing button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
-
+      
         await expect(headerPage.nowPlayingButton).not.toBeVisible();
     });
 
     test('User is not able to see the Activity button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
-
+      
         await expect(headerPage.activityButton).not.toBeVisible();
     });
 
     test('User is able to see the Settings button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
-        const headerPage = new HeaderPage(page);
-        await headerPage.goto();
-
+        
         await expect(headerPage.settingsButton).toBeVisible();
     });
+});
 
+test.describe('User is able to see Header menu items', () => {
     test('When menu button is set on ON position, menu is visible', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
         const headerPage = new HeaderPage(page);
         await headerPage.goto();
@@ -255,5 +250,4 @@ test.describe('User is able to see Headers', () => {
 
         await expect(page).toHaveURL(/\#\/playlist/);
     });
-
 });
