@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PlaylistPage } from '../../../pages/playlist-page';
+import { HeaderPage } from '../../../pages/header-page';
 import { PlaylistService } from '../../../api-helpers/PlaylistService';
 import { randomString } from '../../../helpers/random-string-generator';
 import { readToken } from '../../../helpers/token-reader';
@@ -11,7 +12,6 @@ test.describe('Public playlist visibility', () => {
     let playlistIdArray: string[];
     let isPublic: boolean;
     let tokenUser1: string;
-
 
     test.beforeAll(async ({browser}) => {
         tokenUser1 = readToken('api-token.json');
@@ -38,13 +38,13 @@ test.describe('Public playlist visibility', () => {
     });
 
     test('User public playlist is visible by Admin', {tag: ['@loggedin', '@ui', '@user', '@playlistvisibility']}, async ({browser, isMobile}) => {        
-        
-        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
-        
+                
         let context = await browser.newContext({storageState: 'admin-auth.json'});
         let page = await context.newPage();
         const playlistPage = new PlaylistPage(page);
+        const headerPage = new HeaderPage(page);
         await playlistPage.goto();
+        await headerPage.openMenuTitles();
         await playlistPage.openPlaylists(); 
         
         await expect(playlistPage.getPlaylistRowByName(playlistName)).toBeVisible();
@@ -54,13 +54,13 @@ test.describe('Public playlist visibility', () => {
     });
 
     test('User public playlist is visible by other user', {tag: ['@loggedin', '@ui', '@user', '@playlistvisibility']}, async ({browser, isMobile}) => {
-        
-        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
-        
+                
         let context = await browser.newContext({storageState: 'auth2.json'});
         let page = await context.newPage();
         const playlistPage = new PlaylistPage(page);
+        const headerPage = new HeaderPage(page);
         await playlistPage.goto();
+        await headerPage.openMenuTitles();
         await playlistPage.openPlaylists(); 
         
         await expect(playlistPage.getPlaylistRowByName(playlistName)).toBeVisible();
@@ -103,13 +103,13 @@ test.describe('Private playlist visibility', () => {
     });
 
     test('User private playlist is visible by Admin', {tag: ['@loggedin', '@ui', '@user', '@playlistvisibility']}, async ({browser, isMobile}) => {
-        
-        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
-        
+                
         let context = await browser.newContext({storageState: 'admin-auth.json'});
         let page = await context.newPage();
         const playlistPage = new PlaylistPage(page);
+        const headerPage = new HeaderPage(page);
         await playlistPage.goto();
+        await headerPage.openMenuTitles();
         await playlistPage.openPlaylists(); 
         
         await expect(playlistPage.getPlaylistRowByName(playlistName)).toBeVisible();
@@ -120,12 +120,13 @@ test.describe('Private playlist visibility', () => {
 
     test('User private playlist is not visible by other users', {tag: ['@loggedin', '@ui', '@user', '@playlistvisibility']}, async ({browser, isMobile}) => {
     
-        test.fixme(isMobile, 'This test is failing on mobile devices. Check for menu icons');
-
         let context = await browser.newContext({storageState: 'auth2.json'});
         let page = await context.newPage();
         const playlistPage = new PlaylistPage(page);
+        const headerPage = new HeaderPage(page);
+
         await playlistPage.goto();
+        await headerPage.openMenuTitles();
         await playlistPage.openPlaylists(); 
         
         await expect(playlistPage.getPlaylistRowByName(playlistName)).not.toBeAttached();
