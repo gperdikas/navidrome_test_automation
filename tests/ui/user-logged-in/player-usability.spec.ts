@@ -57,7 +57,7 @@ test.describe('Music player usability', () => {
     });
 
 
-    test('User clicks "Pause" on player and playlist pauses', {tag: []}, async ({page}) => {
+    test('User clicks Pause on player and playlist pauses', {tag: []}, async ({page}) => {
         await page.waitForFunction(() => {
             const audio = document.querySelector('audio') as HTMLAudioElement;
             return audio?.currentTime > 0;
@@ -66,14 +66,15 @@ test.describe('Music player usability', () => {
         expect(isPausedCurrentValue).toBe(false);
 
         await playerPage.pauseSong();
-        await page.waitForTimeout(300);
         await expect(playerPage.playButton).toBeVisible();
         await expect(playerPage.pauseButton).not.toBeVisible();
-        isPausedCurrentValue = await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.paused);
-        expect(isPausedCurrentValue).toBe(true);
+        await expect.poll(async() => {
+            const paused = await page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.paused);
+            return paused;
+        }).toBe(true);
     });
 
-    test('User clicks "Play" on player after pausing and playlist continues playing', {tag: []}, async ({page}) => {
+    test('User clicks Play on player after pausing and playlist continues playing', {tag: []}, async ({page}) => {
         await page.waitForFunction(() => {
             const audio = document.querySelector('audio') as HTMLAudioElement;
             return audio?.currentTime > 0;
@@ -88,7 +89,7 @@ test.describe('Music player usability', () => {
         expect(isPausedCurrentValue).toBe(false);
     });
 
-    test('User clicks "Next" on player and next song starts playing', {tag: []}, async ({page}) => {
+    test('User clicks Next on player and next song starts playing', {tag: []}, async ({page}) => {
         await page.waitForFunction(() => {
             const audio = document.querySelector('audio') as HTMLAudioElement;
             return audio?.currentTime > 0;
@@ -110,7 +111,7 @@ test.describe('Music player usability', () => {
         expect(currentTimespotOnSong).toBeLessThan(1);
     });
 
-    test('User clicks "Previous" on player and same song starts again', {tag: []}, async ({page}) => {
+    test('User clicks Previous on player and same song starts again', {tag: []}, async ({page}) => {
         await page.waitForFunction(() => {
             const audio = document.querySelector('audio') as HTMLAudioElement;
             return audio?.currentTime > 1;
@@ -130,7 +131,7 @@ test.describe('Music player usability', () => {
         expect(currentTimespotOnSong).toBeLessThan(1);
     });
 
-    test('User clicks "Previous" on player twice and previous song starts playing', {tag: []}, async ({page}) => {
+    test('User clicks Previous on player twice and previous song starts playing', {tag: []}, async ({page}) => {
         await page.waitForFunction(() => {
             const audio = document.querySelector('audio') as HTMLAudioElement;
             return audio?.currentTime > 1;
