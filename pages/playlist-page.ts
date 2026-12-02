@@ -61,12 +61,7 @@ export class PlaylistPage {
         await this.createPlaylistIcon.click();
         await this.nameInputBox.fill(playlistName);
         await this.commentInputBox.fill("This playlist is not public");
-        let checkedPublic = await this.publicSwitch.isChecked();
-        if(checkedPublic) { 
-            await this.publicSwitch.click(); 
-        } else { 
-        }     
-        await this.page.waitForTimeout(1000);
+        await this.publicSwitch.uncheck();
         await this.saveButton.click();
         await this.getPlaylistRowByName(playlistName).waitFor();
     }
@@ -76,11 +71,7 @@ export class PlaylistPage {
         await this.createPlaylistIcon.click();
         await this.nameInputBox.fill(playlistName);
         await this.commentInputBox.fill("This playlist is public");
-        let checkedPublic = await this.publicSwitch.isChecked();
-        if(checkedPublic) { 
-        } else { 
-            await this.publicSwitch.click(); 
-        }
+        await this.publicSwitch.check();
         await this.saveButton.click();
         await this.getPlaylistRowByName(playlistName).waitFor();
     }
