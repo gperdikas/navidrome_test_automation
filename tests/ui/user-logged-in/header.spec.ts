@@ -17,7 +17,7 @@ test.describe('User is able to see Headers', () => {
 
     test('User is able to see the menu button', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
 
-        await expect(headerPage.menuButton).toBeVisible();
+        await expect(headerPage.openMenuButton).toBeVisible();
     });
 
     test('User is able to see the tile of the open tab', {tag: ['@loggedin', '@ui', '@header']}, async ({page}) => {
