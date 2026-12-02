@@ -33,7 +33,7 @@ test.describe('Create playlist tests', () => {
         const playlistPage = new PlaylistPage(page);
         await playlistPage.goto();
         await playlistPage.createTestingPlaylistNotPublic(playlistName);
-        await page.waitForTimeout(1000);
+        // await page.waitForTimeout(1000);
         playlistId = await playlistService.getPlaylistIdByName(playlistName);
         if (playlistId){
             playlistIdArray.push(playlistId);
@@ -48,7 +48,7 @@ test.describe('Create playlist tests', () => {
         const playlistPage = new PlaylistPage(page);
         await playlistPage.goto();
         await playlistPage.createTestingPlaylistPublic(playlistName);
-        await page.waitForTimeout(1000);
+        // await page.waitForTimeout(1000);
         playlistId = await playlistService.getPlaylistIdByName(playlistName);
         if (playlistId) {
         playlistIdArray.push(playlistId);
