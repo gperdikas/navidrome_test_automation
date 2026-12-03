@@ -94,19 +94,22 @@ export class HeaderPage {
 
     // Open menu
     async openMenuTitles() {
-        const menuVisible = await this.albumMenuTitle.isVisible();
-        if (!menuVisible) {
+        await this.openMenuButton.or(this.closeMenuButton).waitFor();
+        const openMenuButtonVisible = await this.openMenuButton.isVisible();
+        if (openMenuButtonVisible) {
             await this.openMenuButton.click();
         }
+        await this.openMenuButton.waitFor({state: 'hidden'});
     }
 
     // Close menu
     async closeMenuTitles() {
-        const menuVisible = await this.albumMenuTitle.isVisible();
-       
-    if (menuVisible) {
+        await this.openMenuButton.or(this.closeMenuButton).waitFor();
+        const openMenuButtonVisible = await this.openMenuButton.isVisible();
+        if (openMenuButtonVisible) {} else {
             await this.closeMenuButton.click();
-        } 
+        }
+        await this.openMenuButton.waitFor({state: 'visible'});
     }
 
     // Opens 'Albums'
