@@ -46,7 +46,7 @@ export class HeaderPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.header = page.locator('header.MuiPaper-root');
+        this.header = page.getByRole('banner');
         this.openMenuButton = page.getByRole('button', {name: 'Open menu'});    
         this.closeMenuButton = page.getByRole('button', {name: 'Close menu'});  
         this.title = page.locator('#react-admin-title');    
