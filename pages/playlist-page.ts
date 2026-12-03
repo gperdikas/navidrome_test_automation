@@ -12,7 +12,6 @@ export class PlaylistPage {
     readonly saveButton: any;
     readonly playlistTableRow: any;
     readonly playlistName: any;
-    readonly playlistPublicStateChecked: any;
     readonly playlistsTable: any;
     readonly editPlaylistButton: any;
     readonly ownerInputBox: any;
@@ -34,7 +33,6 @@ export class PlaylistPage {
         this.playlistsTable = page.getByRole('table');
         this.playlistTableRow = page.locator('tbody.datagrid-body');
         this.playlistName = this.playlistTableRow.locator('td.column-name');
-        this.playlistPublicStateChecked = page.locator('span.Mui-checked'); 
         this.editPlaylistButton = page.getByRole('button', {name: "Edit"});
         this.ownerInputBox = page.locator('#ownerId');
         this.ownerDropDownMenu = page.getByRole('listbox');

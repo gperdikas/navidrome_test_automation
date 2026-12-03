@@ -81,7 +81,6 @@ test.describe('Edit playlist tests', () => {
         const playlistId = await playlistService.getPlaylistIdByName(playlistName);
         playlistIdArray.push(playlistId!);
         await playlistPage.editPublicityStatus(playlistName);
-        let currentState = await  (playlistPage.getPlaylistRowByName(playlistName)).locator(playlistPage.publicSwitchOnPlaylistBoard).isChecked();
-        await expect(currentState).not.toBeTruthy();    
+        await expect (playlistPage.getPlaylistRowByName(playlistName).locator(playlistPage.publicSwitchOnPlaylistBoard)).not.toBeChecked(); 
     });
 });
