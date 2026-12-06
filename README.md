@@ -37,16 +37,16 @@ This project is actively developed and currently contains 50+ tests. For the lat
 
 ## Notable fixes
 **A test that passed while testing nothing**
-A delete test was green, but the delete was never reaching the server. Navidrome's UI removes the row immediately and holds the request behind an undo window, so the assertion passed against a screen that was lying. I fixed it by waiting for the actual response, then broke the fix on purpose to confirm the test could still go red.
+A 'delete playlist' test eas green. But the playlist never really gor deleted. What was happening is that the UI removed the row (what was checked by the test) but gave a 5s windows before sending the actual call, in case user wanted to undo the action. Browser was closing during this window (given that the test had ended), so the call was not happening. I fixed that by adding a wait for the response.
 
 **The suite dirtied the database it depended on**
-Tests passed on a near-empty database and started failing after a few runs. The failing tests almost all had the same failure screenshot, which pointed at a certain cause. I deleted manually every playlist, ran the full suite from that clean start, and counted what was left: three playlists per run. The tests that created playlists never removed them, and the tests that read playlists assumed a short list — a lack of test isolation. Fixed with a shared helper that finds a test's own playlist by its unique name and deletes it through the API.
+After a few runs passing, some tests started failing. Almost all fails had the same screenshot: the playlists' list was long enough to have results on a second page. I manually deleted all playlists and these tests were passing again, until the same happened again. So I started a full run with cleaned up playlists and when it finished, 3 playlists were left behind. To fix that, I created an API helper to use after a test that creates a playlist as test data. The helper finds the playlist by its unique id nad deleted it. 
 
-**Nineteen failures, one space**
-Nineteen tests failed in a single run. I opened the failure screenshot on one of them and saw that it was the login page, so nothing had got past authentication. The cause was a space before the `=` in `.env`, which made dotenv load no variables at all and fail silently. One character, nineteen red tests, one failure screenshot was enough to find out the reason.
+**19 failures cause of one space**
+19 tests failed in a single run. I opened the failure screenshot on one of them and saw that it was the login page, so nothing had got past authentication. The cause was a space before the `=` in `.env`, which made dotenv load no variables at all and fail.
 
-**Four tests broken by their own setup**
-When I added a mobile project, four playlist visibility tests failed before they even started. Their setup was creating the test playlist through the UI and that flow broke on a phone-size screen. These tests were checking who is able to see a playlist, not how it was created, so I moved the setup to the API.
+**Cases failed cause of hidden mobile menu**
+When I added a mobile project, some cases failed immediately, only when run on mobile viewport, while still passing on desktop view. The reason was that the menu had a different behavior on the 2 views, based on screen width. On desktop the menu icons were always shown, and the user could open the titles too. On mobile view the menu was totally closed, or open with titles. The fix was to open the menu before each test, but only if it was not already open.
 
 ## Bugs found in Navidrome
 Bugs my tests led me to (reported to the Navidrome maintainers).
@@ -58,7 +58,6 @@ Bugs my tests led me to (reported to the Navidrome maintainers).
 - **API coverage is not wide.** Currently covers login and playlist authorization. Expanding it is a priority.
 - **Cleanup runs after tests, not before.** If a test crashes or the suite is stopped mid-run, the hook may not fire and the data survives. Moving cleanup to the start of a run would make it a guarantee rather than a promise.
 - **Chromium browser only.** Firefox and WebKit are not covered.
-- **Some locators are fragile.** A few still rely on Material UI generated class names and SVG paths, which will break when the app's markup changes.
 - **Functional testing only.** Accessibility, security and performance testing are out of scope for now.
 
 ## Getting started
