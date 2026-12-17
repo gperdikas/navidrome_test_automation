@@ -11,7 +11,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [['html', {open: 'never'}], ['allure-playwright', {outputFolder: 'allure-results'}]],
   
-  globalSetup: './tests/setup/global-setup.ts',
+  globalSetup: './setup/global-setup.ts',
   
   use: {
     baseURL: process.env.BASE_URL || 'http://localhost:4533',

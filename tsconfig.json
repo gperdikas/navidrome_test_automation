@@ -6,5 +6,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["tests/**/*.ts", "pages/**/*.ts", "helpers/**/*.ts", "api-helpers/**/*.ts", "playwright.config.ts"]
+  "include": ["tests/**/*.ts", "pages/**/*.ts", "helpers/**/*.ts", "api-helpers/**/*.ts", "playwright.config.ts", "setup/**/*.ts"]
 }
