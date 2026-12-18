@@ -8,5 +8,4 @@ services:
       ND_AUTHREQUESTLIMIT: 100
       ND_AUTHWINDOWLENGTH: 60s
     volumes:
-      - "./test-data/data:/data"
       - "./test-data/music:/music:ro"

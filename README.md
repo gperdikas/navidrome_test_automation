@@ -31,7 +31,7 @@ This project is actively developed and currently contains 50+ tests. For the lat
 
 - **Tags** : Each test is tagged (e.g. @smoke, @api), so anyone can run a slice of the suite, instead of only all of it.
 
-- **Data cleanup** : Tests remove the data they create through the API, so a run leaves the database as it found it. Without it, data piles up and later runs fail.
+- **Data cleanup** : Tests remove the data they create through the API. Every run starts on an empty Navidrome, but tests in the same run share it, so one test's leftovers can break another.
 
 - **CI** : Every push runs the full suite against a fresh Navidrome container. Pinned version, same data every time and publishes the Allure report.
 
@@ -74,10 +74,14 @@ Bugs my tests led me to (reported to the Navidrome maintainers).
 4. Run:\
    `cp .env.example .env` or\
    `copy .env.example .env` for Windows Command Prompt.\
-   The `.env.example` contains credentials (already filled in) for throwaway accounts for the local-only Navidrome whose database ships with this repo. Don't change the existing credentials.
-5. Start navidrome: `docker compose -f docker-compose.ci.yml up -d`
+   The `.env.example` contains credentials (already filled in) for throwaway accounts. Global setup creates these accounts on an empty, local-only Navidrome at the start of every run, so any values work.
 
 ### Usage
+Before **every** run, restart Navidrome so it starts empty. Global setup creates the admin, the users and the song library, and it fails if they already exist:\
+`docker compose -f docker-compose.ci.yml down`\
+`docker compose -f docker-compose.ci.yml up -d`\
+Wait a few seconds for it to start, then run one of these:
+
 Run the whole suite: `npm test`
 Run the user logged-in UI tests: `npm run test:ui-user-logged-in`
 Run the admin logged-in UI tests: `npm run test:ui-admin-logged-in`
